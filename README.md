@@ -21,42 +21,27 @@ Mirrors the mockup in the brief.
 
 ## Requirements
 
-- PHP **8.1+** (the project uses enums, readonly properties, and named arguments)
-- `pdo_sqlite` extension
-- [Composer](https://getcomposer.org)
-- *(optional, for one-shot run)* Docker
+- [Docker](https://docs.docker.com/get-docker/)
+
+That's it — no local PHP or Composer needed. The official `composer:2` and `php:8.3-cli` images supply everything (PHP 8.3 with `pdo_sqlite`, Composer, PHPUnit via `vendor/bin`).
 
 ---
 
 ## Quick start
 
-### Option 1 — Docker (no local PHP needed)
-
 ```bash
-# install dependencies (uses the composer image)
+# 1. install dependencies (uses the composer image)
 docker run --rm -v "$PWD":/app -w /app composer:2 composer install
 
-# run the test suite
+# 2. run the test suite
 docker run --rm -v "$PWD":/app -w /app php:8.3-cli vendor/bin/phpunit --testdox
 
-# start the dev server on http://localhost:8088
+# 3. start the dev server on http://localhost:8088
 docker run --rm -p 8088:8000 -v "$PWD":/app -w /app php:8.3-cli \
     php -S 0.0.0.0:8000 -t public
 ```
 
-### Option 2 — Local PHP
-
-```bash
-composer install
-
-# run tests
-composer test
-
-# start the dev server on http://localhost:8000
-composer serve
-```
-
-Then open <http://localhost:8000> (or `:8088` for the Docker version).
+Then open <http://localhost:8088>.
 
 ---
 
@@ -126,8 +111,7 @@ PHPUnit covers two seams:
 - `PhoneNumberListerTest` — full integration through an in-memory SQLite DB, exercising country/state filters and pagination boundaries.
 
 ```bash
-composer test
-# or:  vendor/bin/phpunit --testdox
+docker run --rm -v "$PWD":/app -w /app php:8.3-cli vendor/bin/phpunit --testdox
 ```
 
 26 tests, 72 assertions, ~10 ms.
